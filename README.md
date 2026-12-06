@@ -1,8 +1,8 @@
 # Ben
 
-[Download Ben for Apple silicon](https://github.com/BraD215687/ben/releases/download/v0.7.5-mac-preview/Ben-0.7.5-macOS-AppleSilicon.zip) — extract the ZIP on your Mac and open **Ben.app**.
+[Download Ben for Apple silicon](https://github.com/BraD215687/ben/releases/download/v0.7.6-mac-preview/Ben-0.7.6-macOS-AppleSilicon.zip) — extract the ZIP on your Mac and open **Ben.app**.
 
-[Release notes and setup](https://github.com/BraD215687/ben/releases/tag/v0.7.5-mac-preview)
+[Release notes and setup](https://github.com/BraD215687/ben/releases/tag/v0.7.6-mac-preview)
 
 Apple silicon macOS secondary controller for the Windows QUASAR runner. The Mac runs the existing dark QUASAR menu and sends output through MAKCU USB serial. Screen capture, activation keys and GPU inference stay on the Windows main PC. Communication uses paired, encrypted Classic Bluetooth and the existing pinned TLS protocol.
 
@@ -14,7 +14,9 @@ Connect the Mac to MAKCU's **USB2 control port** using a data cable. Unlock the 
 
 The reviewed application source is in `source.zip`. Settings, pairing data, models and logs are excluded. The workflow produces the ARM64 application; the published ZIP additionally includes distribution notices and instructions beside the unchanged, sealed app.
 
-Validation: 51 passing native Mac tests and 20 menu renders across both window sizes. Automatic Bluetooth and USB connection still need testing with your actual MacBook, Windows PC and MAKCU.
+In 0.7.6, the connection audit fixed Bluetooth callback lifetime and send-buffer races, cancellable USB probes, stale port selection, baud-error reporting and expired serial output. See the release notes for details.
+
+Validation: 56 passing native Mac tests, native callback tests under AddressSanitizer and UndefinedBehaviorSanitizer, and 20 menu renders across both window sizes. Full-workspace correctness checks passed, with non-blocking style and unused-code warnings remaining. An OSV check of 288 locked registry package versions on December 6, 2026 found no matching published advisories. Automatic Bluetooth and USB connection still need testing with your actual MacBook, Windows PC and MAKCU.
 
 This preview has ad-hoc integrity signing, without Apple Developer ID signing or notarization. Gatekeeper may require approval by the Mac owner or administrator. The app requests no administrator elevation; a missing USB driver may require separate installation. No security settings or quarantine flags are changed.
 
